@@ -11,8 +11,17 @@ status: "Prototype"
 role: ""
 highlight: ""
 cover: ""
-tags: ["Embedded Systems", "BLE / GATT", "Reverse Engineering", "Android", "Kotlin", "Jetpack Compose", "IoT / Telemetry"]
-links: [{"label": "View on GitHub", "url": "https://github.com/adarshrajendran0/RR310-Connect"}]
+tags:
+  - "Embedded Systems"
+  - "BLE / GATT"
+  - "Reverse Engineering"
+  - "Android"
+  - "Kotlin"
+  - "Jetpack Compose"
+  - "IoT / Telemetry"
+links:
+  - label: "View on GitHub"
+    url: "https://github.com/adarshrajendran0/RR310-Connect"
 ---
 
 **Overview**
