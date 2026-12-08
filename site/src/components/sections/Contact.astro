@@ -1,0 +1,15 @@
+---
+import Section from '../Section.astro';
+import Tile from '../Tile.astro';
+import { site, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  <div class="tiles">
+    {site.email && <Tile href={`mailto:${site.email}`} title="email" label={site.email} color={s.tileColor} size="wide" big />}
+    {site.phone && <Tile href={`tel:${site.phone.replace(/\s/g, '')}`} title="phone" label={site.phone} color={s.tileColor} size="wide" big />}
+    {site.links.map((l) => <Tile href={l.url} title={l.label.toLowerCase()} label="Open profile" color={s.tileColor} big />)}
+  </div>
+  <p class="muted">{site.footer || `© ${new Date().getFullYear()} ${site.name}`}</p>
+</Section>

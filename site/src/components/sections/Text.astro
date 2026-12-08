@@ -1,0 +1,9 @@
+---
+import Section from '../Section.astro';
+import type { Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  {s.body.split(/\n\s*\n/).map((p) => <p class="lead">{p}</p>)}
+</Section>

@@ -1,0 +1,174 @@
+@font-face { font-family: Selawik; src: url('/fonts/selawkl.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: Selawik; src: url('/fonts/selawksl.woff2') format('woff2'); font-weight: 350; font-display: swap; }
+@font-face { font-family: Selawik; src: url('/fonts/selawk.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Selawik; src: url('/fonts/selawksb.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  --bg: #ffffff; --ink: #111111; --muted: #555a62; --line: #d9d9d9; --sub: #767b83; --soft: #f1f1f1;
+  --sans: Selawik, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --unit: 9.25rem; --gap: 0.5rem;
+  color-scheme: light;
+}
+:root[data-theme='dark'] { --bg: #000000; --ink: #ffffff; --muted: #b3b3b3; --line: #333333; --sub: #8c8c8c; --soft: #161616; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background-color: var(--bg); color: var(--ink); font: 350 1.02rem/1.6 var(--sans); }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-weight: 300; line-height: 1.12; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.panel-head h2 { text-transform: lowercase; }
+h3 { font-size: 1.3rem; font-weight: 350; }
+strong { font-weight: 600; }
+button { font: inherit; color: inherit; }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.muted { color: var(--muted); margin: 0.25rem 0; }
+.display { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.kicker, .when { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--bg); padding: 0.5rem 1rem; }
+
+/* Header */
+.top-row { display: flex; align-items: center; gap: 1.25rem; min-height: 3.5rem; }
+.top .wrap { width: calc(100% - 2.5rem); }
+.brand { color: var(--ink); text-decoration: none; margin-right: auto; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { color: var(--muted); text-decoration: none; text-transform: lowercase; font-size: 1.25rem; font-weight: 300; white-space: nowrap; }
+.top nav a:hover { color: var(--ink); }
+.btn, .icon-btn { background: none; border: 2px solid var(--ink); color: var(--ink); padding: 0.35rem 0.9rem; text-decoration: none; cursor: pointer; text-transform: lowercase; }
+.btn:hover, .icon-btn:hover { background: var(--ink); color: var(--bg); }
+.icon-btn { padding: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+@media (max-width: 720px) {
+  .top-row { flex-wrap: wrap; padding-block: 0.5rem; row-gap: 0.25rem; gap: 0.75rem; }
+  .top nav { order: 5; width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+}
+@media (max-width: 420px) {
+  .top nav { gap: 0.9rem; }
+  .top nav a { font-size: 1rem; }
+}
+.top nav a[aria-current] { color: var(--ink); font-weight: 400; }
+
+@media (min-width: 1100px) { :root { --unit: 10.5rem; } }
+
+/* Stacked layout (site.json "layout": "stacked"): the same sections, one under another */
+.pano-title { display: none; }
+.pano .panel { width: min(100% - 2.5rem, 68rem); margin-inline: auto; padding-block: 2.5rem; }
+
+/* Panorama layout: one section in front, a sliver of the next at the right */
+.is-pano, .is-pano body { overflow: hidden; overscroll-behavior: none; }
+.is-pano body { --peek: clamp(3.5rem, 8vw, 8rem); /* how much of the next section shows */ --pano-gap: 1.25rem; height: 100dvh; width: 100%; display: flex; flex-direction: column; }
+.is-pano .top { flex: none; }
+.is-pano main { flex: 1; min-height: 0; min-width: 0; width: 100%; display: flex; flex-direction: column; }
+.is-pano .pano { flex: 1; min-height: 0; width: 100%; display: flex; gap: var(--pano-gap); overflow-x: auto; overflow-y: hidden; padding-left: 1.25rem; scroll-padding-left: 1.25rem; scrollbar-width: none; }
+.is-pano .pano::-webkit-scrollbar { display: none; }
+.is-pano .pano::after { content: ''; flex: 0 0 var(--peek); } /* lets the last section reach the front */
+.is-pano .pano .panel { flex: 0 0 calc(100% - var(--peek) - var(--pano-gap)); min-width: 0; margin: 0; padding: 0.75rem 4px 2rem; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; /* y only: sideways swipes must pass through */
+  filter: grayscale(calc(1 - var(--focus, 1))); opacity: calc(0.45 + 0.55 * var(--focus, 1)); }
+.is-pano .pano .panel.front { filter: none; opacity: 1; }
+.is-pano .pano .panel:not(:first-child) { --focus: 0; }
+.is-pano .pano .panel.more-below { -webkit-mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); } /* more to read */
+.is-pano .pano:focus-visible, .is-pano .panel:focus-visible { outline: none; }
+.is-pano .panel-body { padding-top: 0.25rem; }
+/* each section's name is shown in the row above; its own heading stays for screen readers */
+.is-pano.js .panel-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The headings: one row that flows with the sections (moved by metro.js) */
+.pivot { display: flex; flex: none; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; padding: 0.25rem 1.25rem; }
+.pivot a { color: var(--muted); text-decoration: none; border-bottom: 4px solid transparent; font-size: 1.4rem; font-weight: 300; white-space: nowrap; }
+.pivot a[aria-current] { color: var(--ink); border-bottom-color: var(--tile, var(--accent)); }
+.is-pano .pivot { overflow: hidden; align-items: baseline; gap: 3.5rem; padding-block: 0.25rem 0.15rem; margin-bottom: 0.6rem; }
+.is-pano .pivot a { flex: none; color: var(--ink); font-size: clamp(1.9rem, 7vh, 3.5rem); line-height: 1.25; }
+.is-pano .pivot::after { content: ''; flex: 0 0 100%; } /* lets the last name reach the left */
+/* home: the name and role are the first heading, and every heading shares their size */
+.is-pano .pivot.flow { gap: 1.1em; font-size: clamp(2.5rem, 8.5vh, 5.25rem); }
+.is-pano .pivot.flow a { font-size: 1em; line-height: 1.2; border-bottom: 0; }
+.pivot.flow b { font-weight: inherit; }
+.pivot.flow span { color: var(--sub); } /* the role must be easy to read */
+
+/* A page without an opening screen names itself in a small line beside its back button */
+.pano-top { display: flex; align-items: center; flex: none; min-width: 0; }
+.pano-head { flex: 1; min-width: 0; overflow: hidden; }
+.is-pano .pano-title { display: block; white-space: nowrap; width: max-content; padding-left: 1.25rem; font-size: 0.8rem; line-height: 1.8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.pano-title b { font-weight: inherit; }
+.pano-title span { color: var(--muted); }
+
+.pano-controls { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1.25rem 0.75rem; }
+.pano-controls button { background: none; border: 2px solid var(--ink); border-radius: 50%; width: 2.4rem; height: 2.4rem; cursor: pointer; flex: none; }
+.pano-controls button:hover { background: var(--ink); color: var(--bg); }
+.progress { position: relative; flex: 1; height: 3px; background: var(--line); }
+.progress i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--accent); }
+
+/* Section contents: use the width */
+.panel .rows, .panel .skill, .panel .quote { max-width: 48rem; }
+.panel-experience .rows, .panel-education .rows { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 3rem; align-items: start; }
+.panel-skills .panel-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); column-gap: 2rem; align-content: start; }
+.panel-hero h1 { max-width: 22ch; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.back-link { display: inline-block; border: 2px solid var(--ink); border-radius: 50%; width: 2.4rem; height: 2.4rem; line-height: 2rem; text-align: center; color: var(--ink); text-decoration: none; margin-bottom: 1.25rem; }
+.back-link:hover { background: var(--ink); color: var(--bg); }
+.pano-back { align-self: flex-start; flex: none; margin: 0 0 0 1.25rem; }
+.is-pano .pano-back { width: 2rem; height: 2rem; line-height: 1.6rem; }
+
+/* Screen sizes: tiles and type follow the window */
+@media (pointer: coarse) {
+  .is-pano .pano { scroll-snap-type: x mandatory; }
+  .is-pano .pano .panel { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+/* phones: no scroll bar beside a section; the faded bottom edge says there is more */
+@media (pointer: coarse), (max-width: 720px) {
+  .is-pano .pano .panel { scrollbar-width: none; }
+  .is-pano .pano .panel::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 720px) {
+  .is-pano body { --peek: 2.5rem; --pano-gap: 0.75rem; }
+  /* two square tiles exactly fill a section: screen less left margin, gap and sliver */
+  :root.is-pano { --unit: calc((100vw - 1.25rem - 0.75rem - 2.5rem - var(--gap) - 12px) / 2); }
+  .is-pano h1 { font-size: 1.9rem; }
+  .is-pano .pivot.flow { font-size: 2.75rem; }
+}
+@media (min-width: 721px) {
+  :root.is-pano { --unit: clamp(7.25rem, 24vh, 10.5rem); }
+  .is-pano .panel-hero h1 { font-size: clamp(1.8rem, 5.8vh, 3.4rem); }
+  .is-pano .panel-hero .lead { font-size: clamp(0.95rem, 2.3vh, 1.15rem); }
+}
+@media (min-width: 1000px) {
+  .is-pano .panel-hero .panel-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; padding-top: 0.75rem; }
+}
+
+/* Reading pages stay calm */
+.page { padding-block: 2rem 4rem; }
+.article { max-width: 46rem; padding-block: 2rem 4rem; }
+.article > .kicker { border-left: 0.6rem solid var(--accent-band, var(--accent)); padding-left: 0.6rem; }
+.cover { margin-block: 1.5rem; }
+.cover.narrow { max-width: 14rem; }
+.prose h2 { margin-top: 2.5rem; font-size: 1.9rem; }
+.prose h3 { margin-top: 1.75rem; }
+.prose code { font: 0.88em var(--mono); background: var(--soft); padding: 0 0.3em; overflow-wrap: anywhere; }
+.prose pre { overflow-x: auto; padding: 1rem; }
+.prose pre code { background: none; overflow-wrap: normal; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.75rem; text-align: left; }
+.prose blockquote, .quote blockquote { border-left: 4px solid var(--accent); margin-inline: 0; padding-left: 1rem; color: var(--muted); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
+.foot { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cell, .js .panel-head, .js .rows > li { opacity: 0; }
+  .js .cell.in, .js .panel-head.in, .js .rows > li.in { animation: turnstile 0.55s cubic-bezier(0.15, 0.8, 0.25, 1) var(--delay, 0ms) both; }
+  .is-pano.js .pivot.flow { animation: slide-in 0.9s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
+  /* turnstile between pages, in browsers that support view transitions */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: turn-out 0.2s ease-in both; transform-origin: left center; }
+  ::view-transition-new(root) { animation: turn-in 0.4s cubic-bezier(0.15, 0.8, 0.25, 1) 0.15s both; transform-origin: left center; }
+}
+@keyframes turnstile { from { opacity: 0; transform: perspective(900px) translateX(2.5rem) rotateY(-55deg); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; translate: 30vw 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes turn-out { to { opacity: 0; transform: perspective(1200px) rotateY(50deg); } }
+@keyframes turn-in { from { opacity: 0; transform: perspective(1200px) rotateY(-35deg); } }

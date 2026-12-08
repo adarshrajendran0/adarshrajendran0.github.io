@@ -1,0 +1,12 @@
+---
+import Section from '../Section.astro';
+import { quotes, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  {quotes.map((q) => (
+    <figure class="quote cell"><blockquote>{q.quote}</blockquote>
+      <figcaption class="muted">{[q.name, q.role, q.company].filter(Boolean).join(', ')}</figcaption></figure>
+  ))}
+</Section>

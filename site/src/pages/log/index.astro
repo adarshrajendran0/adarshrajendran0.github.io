@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import LogList from '../../components/LogList.astro';
+import { getLog } from '../../lib/data';
+const entries = await getLog();
+---
+<Base title="Design log">
+  <div class="wrap page">
+    <h1 class="display">design log</h1>
+    {entries.length ? <LogList entries={entries} /> : <p class="muted">No entries yet.</p>}
+  </div>
+</Base>

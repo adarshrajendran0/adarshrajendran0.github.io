@@ -1,0 +1,30 @@
+---
+// A sideways canvas of .panel sections. With layout "stacked" the same sections run downwards.
+import { site } from '../lib/data';
+// first: id of the opening section. The title is then the first heading of the flowing row.
+// Without it the title is a small line above the page's own headings.
+interface Props { title: string; subtitle?: string; back?: string; first?: string }
+const { title, subtitle, back, first } = Astro.props;
+const pano = site.layout === 'panorama';
+---
+{pano && first ? (
+  <nav class="pivot flow" aria-hidden="true">
+    <a href={`#${first}`} tabindex="-1"><b>{title.toLowerCase()}</b>{subtitle && <span> {subtitle.toLowerCase()}</span>}</a>
+  </nav>
+) : (
+  <div class="pano-top">
+    {back && <a class="back-link pano-back" href={back} data-back aria-label="Back">←</a>}
+    <div class="pano-head" aria-hidden="true">
+      <div class="pano-title"><b>{title.toLowerCase()}</b>{subtitle && <span> {subtitle.toLowerCase()}</span>}</div>
+    </div>
+  </div>
+)}
+<slot name="pivot" />
+<div id="pano" class="pano" tabindex={pano ? 0 : undefined}><slot /></div>
+{pano && (
+  <div class="pano-controls">
+    <button type="button" data-step="-1" aria-label="Previous section">←</button>
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <button type="button" data-step="1" aria-label="Next section">→</button>
+  </div>
+)}

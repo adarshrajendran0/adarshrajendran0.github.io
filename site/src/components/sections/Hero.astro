@@ -1,0 +1,22 @@
+---
+import Tile from '../Tile.astro';
+import { site, getProjects, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+const first = (await getProjects()).find((p) => p.data.featured);
+---
+<section id={s.id} class="panel panel-hero" aria-label="Start">
+  <div class="panel-body">
+    <div class="hero-text">
+    {s.badge && <p class="badge">{s.badge}</p>}
+    <h1>{s.title}</h1>
+    {s.body && <p class="lead">{s.body}</p>}
+    </div>
+    <div class="tiles">
+      {s.highlights.map((h) => <Tile title={h.value} label={h.label} color={h.color} big />)}
+      {site.resume && <Tile href={site.resume} title="résumé" label="Download PDF" color={s.resumeColor || '#4a4f58'} big />}
+      <Tile href="/projects/" title="all work" label="Browse by discipline" color={s.workColor || '#4a4f58'} big />
+      {first && <Tile href={`/projects/${first.id}/`} title={first.data.title} label="Featured" back={first.data.summary} color={s.featuredColor} size="wide" />}
+    </div>
+  </div>
+</section>

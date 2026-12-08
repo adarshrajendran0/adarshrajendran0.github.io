@@ -1,0 +1,93 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "id": "top",
+      "visible": true,
+      "title": "I start from first principles, then simulate and test.",
+      "body": "Mechanical engineer working across design, controls, simulation and testing, aimed at aerospace and automotive problems.",
+      "badge": "",
+      "highlights": [
+        {
+          "value": "AIR 2",
+          "label": "National CFD competition, SAE India"
+        },
+        {
+          "value": "CFD + FEA",
+          "label": "Thermal studies and failure analysis"
+        },
+        {
+          "value": "R&D",
+          "label": "Design, controls and testing"
+        }
+      ],
+      "resumeColor": "#cc1100",
+      "workColor": "#007a00",
+      "featuredColor": "#00706f"
+    },
+    {
+      "type": "projects",
+      "id": "work",
+      "visible": true,
+      "nav": "Work",
+      "title": "Engineering projects",
+      "category": "engineering",
+      "limit": 6
+    },
+    {
+      "type": "log",
+      "id": "log",
+      "visible": true,
+      "nav": "Design log",
+      "title": "Design log",
+      "limit": 4
+    },
+    {
+      "type": "experience",
+      "id": "experience",
+      "visible": true,
+      "nav": "Experience",
+      "title": "Experience"
+    },
+    {
+      "type": "skills",
+      "id": "skills",
+      "visible": true,
+      "title": "Skills"
+    },
+    {
+      "type": "projects",
+      "id": "software",
+      "visible": true,
+      "title": "Software tools",
+      "category": "software",
+      "limit": 3
+    },
+    {
+      "type": "education",
+      "id": "education",
+      "visible": true,
+      "title": "Education"
+    },
+    {
+      "type": "notes",
+      "id": "notes",
+      "visible": true,
+      "title": "Reading notes"
+    },
+    {
+      "type": "quotes",
+      "id": "quotes",
+      "visible": false,
+      "title": "What colleagues say"
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "visible": true,
+      "nav": "Contact",
+      "title": "Let's talk",
+      "intro": "Open to conversations about design, analysis and R&D work."
+    }
+  ]
+}

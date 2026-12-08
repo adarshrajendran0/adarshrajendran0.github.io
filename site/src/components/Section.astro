@@ -1,0 +1,12 @@
+---
+import type { Section } from '../lib/data';
+interface Props { s: Section }
+const { s } = Astro.props;
+---
+<section id={s.id} class:list={['panel', `panel-${s.type}`]} aria-label={s.title || s.nav || s.id}>
+  <header class="panel-head">
+    {s.title && <h2>{s.title}</h2>}
+    {s.intro && <p class="muted">{s.intro}</p>}
+  </header>
+  <div class="panel-body"><slot /></div>
+</section>

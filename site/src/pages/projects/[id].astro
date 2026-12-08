@@ -1,0 +1,30 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LogList from '../../components/LogList.astro';
+import { getProjects, getLog, discipline } from '../../lib/data';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = discipline(p.data.discipline);
+const entries = (await getLog()).filter((e) => e.data.project === p.id).reverse();
+---
+<Base title={p.data.title} description={p.data.summary || undefined} image={p.data.cover || undefined}>
+  <article class="wrap article" style={d && `--accent-band:${d.color}`}>
+    <a class="back-link" href="/projects/" data-back aria-label="Back">←</a>
+    <p class="kicker">{p.data.draft ? 'Draft · ' : ''}{[d?.label, p.data.highlight, p.data.status].filter(Boolean).join(' · ')}</p>
+    <h1 class="display">{p.data.title}</h1>
+    {p.data.summary && <p class="lead">{p.data.summary}</p>}
+    {p.data.role && <p><strong>My role:</strong> {p.data.role}</p>}
+    {p.data.tags.length > 0 && <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>}
+    {p.data.cover && <img class="cover" src={p.data.cover} alt={p.data.title} />}
+    <div class="prose"><Content /></div>
+    {p.data.links.length > 0 && <div class="actions">{p.data.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</div>}
+    {entries.length > 0 && <section><h2>Design log</h2><LogList entries={entries} /></section>}
+    <p class="more"><a href="/projects/" data-back>← back</a></p>
+  </article>
+</Base>

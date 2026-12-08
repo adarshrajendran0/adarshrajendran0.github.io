@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Panorama from '../../components/Panorama.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import { site, getProjects } from '../../lib/data';
+const projects = await getProjects();
+// One section for everything, then one per discipline that has projects.
+const groups = [
+  { id: 'all', label: 'all', color: '', items: projects },
+  ...site.disciplines
+    .map((d) => ({ ...d, items: projects.filter((p) => p.data.discipline === d.id) }))
+    .filter((g) => g.items.length),
+];
+---
+<Base title="Projects" panorama>
+  <h1 class="sr-only">Projects</h1>
+  <Panorama title="work" subtitle="by discipline" back="/#work">
+    <nav class="pivot" slot="pivot" aria-label="Disciplines">
+      {groups.map((g) => <a href={`#${g.id}`} style={g.color && `--tile:${g.color}`}>{g.label.toLowerCase()}</a>)}
+    </nav>
+    {groups.map((g) => (
+      <section id={g.id} class="panel" aria-label={g.label}>
+        <div class="panel-body"><div class="tiles">{g.items.map((p) => <ProjectTile p={p} />)}</div></div>
+      </section>
+    ))}
+  </Panorama>
+</Base>

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+# old local scripts and keys: never upload
+serviceAccountKey.json
+migrate.js
+reupload_images.js
+export_data.js

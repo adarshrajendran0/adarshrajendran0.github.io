@@ -1,0 +1,58 @@
+{
+  "name": "Adarsh R",
+  "role": "Design & Analysis Engineer",
+  "location": "Kerala, India",
+  "email": "adarshrajendran0@gmail.com",
+  "phone": "+91 9633794330",
+  "resume": "/uploads/resume.pdf",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/adarshrajendran0"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/adarshrajendran0"
+    }
+  ],
+  "description": "Mechanical engineer working from first principles across design, CFD, FEA and testing.",
+  "shareImage": "",
+  "footer": "",
+  "theme": {
+    "accent": "#0050ef",
+    "accentDark": "#5c93ff"
+  },
+  "layout": "panorama",
+  "disciplines": [
+    {
+      "id": "aero",
+      "label": "Aerodynamics & CFD",
+      "color": "#0050ef"
+    },
+    {
+      "id": "thermal",
+      "label": "Thermal",
+      "color": "#a84700"
+    },
+    {
+      "id": "structures",
+      "label": "Structures & FEA",
+      "color": "#a20025"
+    },
+    {
+      "id": "design",
+      "label": "Design & mechanisms",
+      "color": "#007a00"
+    },
+    {
+      "id": "controls",
+      "label": "Controls & stability",
+      "color": "#00706f"
+    },
+    {
+      "id": "software",
+      "label": "Software",
+      "color": "#6a00ff"
+    }
+  ]
+}

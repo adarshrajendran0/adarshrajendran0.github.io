@@ -1,0 +1,21 @@
+---
+// One Metro tile. `back` makes it a live tile that flips now and then.
+interface Props {
+  href?: string; title: string; label?: string; back?: string; color?: string;
+  size?: 'small' | 'wide' | 'large'; cover?: string; big?: boolean;
+}
+const { href, title, label, back, color, size = 'small', cover, big } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<div class:list={['cell', size]}>
+  <Tag class:list={['tile', { live: back, link: href }]} href={href} style={color ? `--tile:${color}` : undefined}>
+    <span class="faces">
+      <span class="face front">
+        {cover && <img src={cover} alt="" loading="lazy" />}
+        <span class:list={['t-title', { big }]}>{title}</span>
+        {label && <span class="t-label">{label}{href && <span aria-hidden="true"> →</span>}</span>}
+      </span>
+      {back && <span class="face back"><span><span class="t-name">{title}</span><span class="t-back">{back}</span></span>{label && <span class="t-label">{label}</span>}</span>}
+    </span>
+  </Tag>
+</div>

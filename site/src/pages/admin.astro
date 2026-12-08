@@ -1,0 +1,25 @@
+---
+// The editor. It runs entirely in the browser and talks only to GitHub.
+import '../admin/admin.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- The token lives in this page: allow no outside code and no outside address but GitHub. -->
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'" />}
+    <title>Editor</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/theme.js"></script>
+  </head>
+  <body>
+    <main id="app"><p>Opening…</p></main>
+    <div id="note" role="status"></div>
+    <script>
+      import '../admin/app.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Abdul Khalam Azad",
+    "role": "Firmware Engineer",
+    "company": "Savtoa Software Technologies",
+    "quote": "The best engineer i have ever met."
+  },
+  {
+    "name": "Aravind Ramesh",
+    "role": "Mechanical Engineer",
+    "company": "Savtoa Software Technologies",
+    "quote": "Super duper engineer"
+  },
+  {
+    "name": "Abhishek A P",
+    "role": "Mechanical Engineer",
+    "company": "Savtoa Software Technologies",
+    "quote": "Best Engineer"
+  },
+  {
+    "name": "Anandu",
+    "role": "Embedded Engineer",
+    "company": "Savtoa Software Technologies",
+    "quote": "Killadi thanne..."
+  }
+]

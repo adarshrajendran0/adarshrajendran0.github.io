@@ -1,0 +1,36 @@
+[
+  {
+    "category": "Engineering & Analysis",
+    "items": [
+      "Mechanical system design",
+      "Failure analysis",
+      "First-principles calculations"
+    ]
+  },
+  {
+    "category": "CFD & Simulation",
+    "items": [
+      "ANSYS Fluent",
+      "SimScale",
+      "OpenFOAM",
+      "ANSYS Static Structural"
+    ]
+  },
+  {
+    "category": "CAD & Design",
+    "items": [
+      "SolidWorks",
+      "AutoCAD",
+      "Onshape",
+      "FreeCAD"
+    ]
+  },
+  {
+    "category": "Programming",
+    "items": [
+      "Python (Data/Viz)",
+      "C++ (Beginner)",
+      "Automation"
+    ]
+  }
+]

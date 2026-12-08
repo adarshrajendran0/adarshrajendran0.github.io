@@ -1,0 +1,19 @@
+---
+import Section from '../Section.astro';
+import { education, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  <ol class="rows">
+    {education.map((e) => (
+      <li>
+        <p class="when">{e.year}</p>
+        <div class="edu">
+          {e.image && <img src={e.image} alt="" loading="lazy" />}
+          <div><h3>{e.degree}, {e.field}</h3><p class="muted">{e.institution}</p></div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

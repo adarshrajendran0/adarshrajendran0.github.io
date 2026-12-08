@@ -1,0 +1,20 @@
+---
+import Section from '../Section.astro';
+import { experience, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  <ol class="rows">
+    {experience.map((x) => (
+      <li>
+        <p class="when">{x.period}</p>
+        <div>
+          <h3>{x.role}</h3>
+          <p class="muted">{x.company}</p>
+          <ul>{x.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

@@ -1,0 +1,11 @@
+---
+import Section from '../Section.astro';
+import { skills, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+---
+<Section s={s}>
+  {skills.map((g) => (
+    <div class="skill cell"><h3>{g.category}</h3><ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul></div>
+  ))}
+</Section>

@@ -1,0 +1,16 @@
+[
+  {
+    "degree": "Bachelor of Technology",
+    "field": "Mechanical Engineering",
+    "institution": "TKM College of Engineering, Kollam",
+    "year": "2024",
+    "image": "/uploads/education-2024.jpg"
+  },
+  {
+    "degree": "Diploma",
+    "field": "Mechanical Engineering",
+    "institution": "Carmel Polytechnic College, Punnapra",
+    "year": "2020",
+    "image": "/uploads/education-2020.jpg"
+  }
+]

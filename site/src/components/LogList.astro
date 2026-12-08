@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/data';
+interface Props { entries: CollectionEntry<'log'>[] }
+const { entries } = Astro.props;
+---
+<ol class="rows">
+  {entries.map((e) => (
+    <li>
+      <p class="when">{formatDate(e.data.date)}</p>
+      <div>
+        <h3><a href={`/log/${e.id}/`}>{e.data.draft ? 'Draft · ' : ''}{e.data.title}</a></h3>
+        {e.data.summary && <p class="muted">{e.data.summary}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,15 @@
+---
+import Section from '../Section.astro';
+import ProjectTile from '../ProjectTile.astro';
+import { getProjects, type Section as S } from '../../lib/data';
+interface Props { s: S }
+const { s } = Astro.props;
+const all = (await getProjects()).filter((p) => !s.category || p.data.category === s.category);
+const shown = s.limit ? all.slice(0, s.limit) : all;
+---
+{shown.length > 0 && (
+  <Section s={s}>
+    <div class="tiles">{shown.map((p) => <ProjectTile p={p} />)}</div>
+    {all.length > shown.length && <p class="more"><a href="/projects/">all projects →</a></p>}
+  </Section>
+)}
