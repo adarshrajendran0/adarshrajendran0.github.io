@@ -10,7 +10,7 @@ draft: false
 status: "Prototype"
 role: ""
 highlight: ""
-cover: ""
+cover: "/uploads/1000228244.png"
 tags:
   - "Embedded Systems"
   - "BLE / GATT"
