@@ -39,6 +39,9 @@ export function projectTile(p, site, extra = {}) {
   });
 }
 
+export const storyTile = (s, m, extra = {}) =>
+  tile({ title: s.title, label: arrow('Story'), color: m.sections.find((x) => x.type === 'education')?.tileColor || '#a20025', size: 'wide', back: s.summary, cover: s.cover, ...extra });
+
 export const noteTile = (n, section, extra = {}) =>
   tile({ title: n.title, label: arrow(n.category), color: section?.tileColor, size: 'wide', back: n.summary, ...extra });
 
@@ -74,26 +77,21 @@ export function blockBody(s, m, picture) {
       if (!shown.length) return null;
       return el('div', {}, tiles(shown.map((p) => projectTile(p, m.site, { picture }))), all.length > shown.length && el('p', { class: 'more' }, 'all projects →'));
     }
-    case 'log': {
-      const entries = m.log.filter((e) => !e.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      return entries.length ? el('ol', { class: 'rows' }, (s.limit ? entries.slice(0, s.limit) : entries).map(logRow)) : null;
-    }
     case 'experience':
       return el('ol', { class: 'rows' }, m.experience.map((x) => el('li', {},
         el('p', { class: 'when' }, x.period),
         el('div', {}, el('h3', {}, x.role), el('p', { class: 'muted' }, x.company), el('ul', {}, (x.points || []).map((p) => el('li', {}, p)))))));
     case 'education':
-      return el('ol', { class: 'rows' }, m.education.map((e) => {
-        const image = e.image && el('img', { alt: '' });
-        if (image) picture(e.image).then((url) => { image.src = url; });
-        return el('li', {}, el('p', { class: 'when' }, e.year),
-          el('div', { class: 'edu' }, image, el('div', {}, el('h3', {}, `${e.degree || ''}, ${e.field || ''}`), el('p', { class: 'muted' }, e.institution))));
+      return tiles(m.education.map((e) => {
+        const opens = e.id && published(m.stories || []).some((x) => x.school === e.id);
+        return tile({ title: e.institution, label: opens ? arrow(e.year) : e.year, back: `${e.degree}, ${e.field}`, color: s.tileColor || '#a20025', size: 'wide', cover: e.image, picture });
       }));
     case 'skills':
       return el('div', {}, m.skills.map((g) => el('div', { class: 'skill' }, el('h3', {}, g.category), el('ul', { class: 'tags' }, (g.items || []).map((i) => el('li', {}, i))))));
     case 'notes': {
-      const notes = published(m.notes);
-      return notes.length ? tiles(notes.map((n) => noteTile(n, s, { picture }))) : null;
+      const all = published(m.notes);
+      const notes = s.limit ? all.slice(0, s.limit) : all;
+      return all.length ? el('div', {}, tiles(notes.map((n) => noteTile(n, s, { picture }))), el('p', { class: 'more' }, 'everything in the hub →')) : null;
     }
     case 'quotes':
       return el('div', {}, m.quotes.map((q) => el('figure', { class: 'quote' }, el('blockquote', {}, q.quote), el('figcaption', { class: 'muted' }, [q.name, q.role, q.company].filter(Boolean).join(', ')))));

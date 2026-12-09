@@ -12,11 +12,11 @@ const { Content } = await render(n);
 ---
 <Base title={n.data.title} description={n.data.summary || undefined}>
   <article class="wrap article">
-    <a class="back-link" href="/#notes" data-back aria-label="Back">←</a>
+    <a class="back-link" href="/notes/" data-back aria-label="Back">←</a>
     <p class="kicker">{n.data.category}</p>
     <h1 class="display">{n.data.title}</h1>
     {n.data.cover && <img class="cover narrow" src={n.data.cover} alt={n.data.title} />}
     <div class="prose"><Content /></div>
-    <p class="more"><a href="/#notes" data-back>← back</a></p>
+    <p class="more"><a href="/notes/" data-back>← back to the hub</a></p>
   </article>
 </Base>

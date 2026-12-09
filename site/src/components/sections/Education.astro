@@ -1,19 +1,17 @@
 ---
 import Section from '../Section.astro';
-import { education, type Section as S } from '../../lib/data';
+import Tile from '../Tile.astro';
+import { education, getStories, type Section as S } from '../../lib/data';
 interface Props { s: S }
 const { s } = Astro.props;
+const stories = await getStories();
 ---
 <Section s={s}>
-  <ol class="rows">
-    {education.map((e) => (
-      <li>
-        <p class="when">{e.year}</p>
-        <div class="edu">
-          {e.image && <img src={e.image} alt="" loading="lazy" />}
-          <div><h3>{e.degree}, {e.field}</h3><p class="muted">{e.institution}</p></div>
-        </div>
-      </li>
-    ))}
-  </ol>
+  <div class="tiles">
+    {education.map((e) => {
+      // a card opens its page only when there are stories to read there
+      const opens = e.id && stories.some((x) => x.data.school === e.id);
+      return <Tile href={opens ? `/education/${e.id}/` : undefined} title={e.institution} label={e.year} back={`${e.degree}, ${e.field}`} color={s.tileColor || '#a20025'} size="wide" cover={e.image || undefined} />;
+    })}
+  </div>
 </Section>

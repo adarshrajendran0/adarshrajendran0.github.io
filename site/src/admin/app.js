@@ -2,7 +2,7 @@
 import { repository } from './github.js';
 import { collections, documents, problems, SWATCHES, contrastWithWhite } from './fields.js';
 import { toBase64, fromBase64, readMarkdown, writeMarkdown, writeJson, slug } from './files.js';
-import { el, tile, projectTile, noteTile, logRow, published, documentLook } from './look.js';
+import { el, tile, projectTile, noteTile, storyTile, logRow, published, documentLook } from './look.js';
 
 const REPO = 'adarshrajendran0/adarshrajendran0.github.io';
 const app = document.getElementById('app');
@@ -148,7 +148,7 @@ async function list(key) {
   );
 }
 
-// Projects and notes as their tiles, the design log as its rows.
+// Projects, posts and stories as their tiles, project logs as rows.
 async function itemsAsOnSite(key, items) {
   const m = await model();
   const flag = (i) => [i.draft && 'hidden', isPending(i.path) && 'not yet live'].filter(Boolean).join(' · ');
@@ -156,14 +156,16 @@ async function itemsAsOnSite(key, items) {
     return h('ol', { class: 'look rows' }, items.map((i) => {
       const row = logRow(i);
       row.querySelector('h3').replaceChildren(h('a', { href: `#/item/${i.path}` }, i.title || nameOf(i.path)));
+      row.querySelector('div').append(h('p', { class: 'muted' }, i.project ? `in ${i.project}` : 'not attached to a project: the site leaves it out'));
       if (flag(i)) row.append(h('span', { class: 'tag' }, flag(i)));
       return row;
     }));
   }
   const section = m.sections.find((s) => s.type === 'notes');
-  const draw = key === 'projects'
-    ? (i) => projectTile({ ...i, draft: false }, m.site, { href: `#/item/${i.path}`, flag: flag(i), picture })
-    : (i) => noteTile(i, section, { href: `#/item/${i.path}`, flag: flag(i), picture });
+  const extra = (i) => ({ href: `#/item/${i.path}`, flag: flag(i), picture });
+  const draw = key === 'projects' ? (i) => projectTile({ ...i, draft: false }, m.site, extra(i))
+    : key === 'stories' ? (i) => storyTile(i, m, extra(i))
+    : (i) => noteTile(i, section, extra(i));
   return h('div', { class: 'look' }, h('div', { class: 'tiles' }, items.map(draw)));
 }
 
@@ -171,11 +173,11 @@ async function itemsAsOnSite(key, items) {
 async function model() {
   const json = async (path) => JSON.parse(fromBase64(await content(path)));
   const folder = (name) => Promise.all(inFolder(name).map(async (path) => ({ path, ...readMarkdown(fromBase64(await content(path))).data })));
-  const [site, home, experience, education, skills, quotes, projects, log, notes] = await Promise.all([
+  const [site, home, experience, education, skills, quotes, projects, log, notes, stories] = await Promise.all([
     json('content/settings/site.json'), json('content/settings/home.json'), json('content/data/experience.json'), json('content/data/education.json'),
-    json('content/data/skills.json'), json('content/data/quotes.json'), folder('projects'), folder('log'), folder('notes'),
+    json('content/data/skills.json'), json('content/data/quotes.json'), folder('projects'), folder('log'), folder('notes'), folder('stories'),
   ]);
-  return { site, sections: home.sections, experience, education, skills, quotes, projects, log, notes };
+  return { site, sections: home.sections, experience, education, skills, quotes, projects, log, notes, stories };
 }
 
 // What the thing being edited looks like, with the typing that is not saved yet.
@@ -194,8 +196,9 @@ function lookOf(path, value, m, pick) {
   const section = m.sections.find((s) => s.type === 'notes');
   const draw = (extra) => (kind === 'projects'
     ? projectTile({ ...item, draft: false }, m.site, { picture, ...extra })
+    : kind === 'stories' ? storyTile(item, m, { picture, ...extra })
     : noteTile(item, section, { picture, ...extra }));
-  const flips = kind === 'notes' || (item.tile && item.tile !== 'small');
+  const flips = kind === 'notes' || kind === 'stories' || (item.tile && item.tile !== 'small');
   return [el('div', { class: 'tiles' }, draw(), flips && item.summary && draw({ showBack: true })),
     item.draft && el('p', { class: 'muted' }, 'Hidden: not on the site.'),
     flips && item.summary && el('p', { class: 'muted' }, 'The tile flips between these two.')];
@@ -224,6 +227,7 @@ async function edit(path) {
   const options = {
     disciplines: [['', 'none'], ...JSON.parse(fromBase64(await content('content/settings/site.json'))).disciplines.map((d) => [d.id, d.label])],
     projects: [['', 'none'], ...inFolder('projects').map((p) => { const id = p.slice(17, -3); return [id, id]; })],
+    schools: [['', 'none'], ...JSON.parse(fromBase64(await content('content/data/education.json'))).filter((e) => e.id).map((e) => [e.id, `${e.degree}, ${e.institution}`])],
   };
 
   const m = await model();

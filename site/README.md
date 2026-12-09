@@ -9,10 +9,10 @@
 | Name, role, contacts, résumé, colours, discipline colours, `layout` (`panorama` or `stacked`) | `content/settings/site.json` |
 | Home page blocks: order, visibility, titles, hero text | `content/settings/home.json` |
 | Experience, education, skills, quotes | `content/data/*.json` |
-| Projects, design log, reading notes | `content/{projects,log,notes}/*.md` |
+| Projects, their design log entries (each names its project), personal hub posts, education stories (each names a qualification's short name) | `content/{projects,log,notes,stories}/*.md` |
 | Images and files | `public/uploads/` |
 
-Block types: hero, projects, log, experience, skills, education, notes, quotes, text, contact.
+Block types: hero, projects, experience, skills, education, notes, quotes, text, contact.
 A block's `title` is also its heading in the row that flows across the top, and `nav` puts it in the menu.
 Equations: `$inline$` or `$$` on their own lines.
 
@@ -39,6 +39,6 @@ Fields are listed in `src/admin/fields.js`. Tests: `npm test`.
 | `src/scripts/metro.js` | Sideways scrolling, flowing headings, back and position memory, tile motion |
 | `src/styles/global.css` | All styling |
 | `src/components/` | One component per home page block, plus tiles |
-| `src/pages/` | Home, projects, design log and reading pages |
+| `src/pages/` | Home, projects (with their log entries at `/projects/<project>/<entry>/`), the hub at `/notes/`, stories at `/stories/` |
 
 Before publishing, run `npm run build` and then `npm run preview`: that is the site without drafts.

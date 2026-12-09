@@ -6,6 +6,7 @@ import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://adarshrajendran0.github.io',
+  devToolbar: { enabled: false },
   integrations: [sitemap({ filter: (page) => !page.includes('/admin') })],
   // keep scripts in their own files, so the editor can forbid inline code
   vite: { build: { assetsInlineLimit: 0 } },

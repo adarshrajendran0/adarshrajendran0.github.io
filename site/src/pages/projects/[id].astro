@@ -24,7 +24,7 @@ const entries = (await getLog()).filter((e) => e.data.project === p.id).reverse(
     {p.data.cover && <img class="cover" src={p.data.cover} alt={p.data.title} />}
     <div class="prose"><Content /></div>
     {p.data.links.length > 0 && <div class="actions">{p.data.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}</div>}
-    {entries.length > 0 && <section><h2>Design log</h2><LogList entries={entries} /></section>}
+    {entries.length > 0 && <section class="log"><h2>Design log</h2><LogList entries={entries} /></section>}
     <p class="more"><a href="/projects/" data-back>← back</a></p>
   </article>
 </Base>

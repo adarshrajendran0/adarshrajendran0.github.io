@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+import { education, sections, getStories } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return education
+    .filter((e) => e.id && stories.some((x) => x.data.school === e.id))
+    .map((e) => ({ params: { id: e.id }, props: { e, mine: stories.filter((x) => x.data.school === e.id) } }));
+}
+const { e, mine } = Astro.props;
+const color = sections.find((s) => s.type === 'education')?.tileColor || '#a20025';
+---
+<Base title={e.institution} description={`${e.degree}, ${e.field}, ${e.year}`}>
+  <div class="wrap page">
+    <a class="back-link" href="/#education" data-back aria-label="Back">←</a>
+    <p class="kicker">{e.year}</p>
+    <h1 class="display">{e.institution}</h1>
+    <p class="lead">{e.degree}, {e.field}</p>
+    <div class="tiles">
+      {mine.map((x) => <Tile href={`/stories/${x.id}/`} title={x.data.title} label="Story" back={x.data.summary} color={color} size="wide" cover={x.data.cover || undefined} />)}
+    </div>
+  </div>
+</Base>

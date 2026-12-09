@@ -35,14 +35,6 @@
       "limit": 6
     },
     {
-      "type": "log",
-      "id": "log",
-      "visible": true,
-      "nav": "Design log",
-      "title": "Design log",
-      "limit": 4
-    },
-    {
       "type": "experience",
       "id": "experience",
       "visible": true,
@@ -73,7 +65,8 @@
       "type": "notes",
       "id": "notes",
       "visible": true,
-      "title": "Reading notes"
+      "title": "Beyond the resume",
+      "intro": "Books I have read, and stories from my studies and life."
     },
     {
       "type": "quotes",

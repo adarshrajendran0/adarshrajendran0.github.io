@@ -2,7 +2,7 @@
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import '../styles/blocks.css';
-import { site, sections, getProjects, getLog, getNotes } from '../lib/data';
+import { site, sections, getProjects, getNotes } from '../lib/data';
 
 interface Props { title?: string; description?: string; image?: string; profile?: boolean; panorama?: boolean }
 const { title, description = site.description, image = site.shareImage, profile = false, panorama = false } = Astro.props;
@@ -11,9 +11,8 @@ const pano = panorama && site.layout === 'panorama';
 const start = sections[0]?.id;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Leave a block out of the menu while it has nothing to show.
-const [projects, log, notes] = await Promise.all([getProjects(), getLog(), getNotes()]);
+const [projects, notes] = await Promise.all([getProjects(), getNotes()]);
 const nav = sections.filter((s) => s.nav && !(
-  (s.type === 'log' && !log.length) ||
   (s.type === 'notes' && !notes.length) ||
   (s.type === 'projects' && !projects.some((p) => !s.category || p.data.category === s.category))
 ));

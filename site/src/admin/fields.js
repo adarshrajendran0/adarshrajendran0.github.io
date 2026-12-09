@@ -31,23 +31,35 @@ export const collections = {
     ],
   },
   log: {
-    label: 'design log', one: 'entry', color: '#a84700',
+    label: 'project logs', one: 'entry', color: '#a84700',
     blank: { title: '', summary: '', date: '', project: '', draft: false },
     fields: [
       text('title', 'Title', { required: true }),
       date('date', 'Date', { required: true }),
-      select('project', 'Belongs to project', { options: 'projects' }),
+      select('project', 'Belongs to project', { options: 'projects', required: true }),
       text('summary', 'One-line summary'),
       hidden,
     ],
   },
   notes: {
-    label: 'reading notes', one: 'note', color: '#007a00',
+    label: 'personal hub', one: 'post', color: '#007a00',
     blank: { title: '', summary: '', category: 'Readings', order: 100, cover: '', draft: false },
     fields: [
       text('title', 'Title', { required: true }),
       text('summary', 'One-line summary'),
-      text('category', 'Category'),
+      text('category', 'Category (Readings, Stories, …)'),
+      number('order', 'Order (lower comes first)'),
+      image('cover', 'Cover picture'),
+      hidden,
+    ],
+  },
+  stories: {
+    label: 'education stories', one: 'story', color: '#a20025',
+    blank: { title: '', summary: '', school: '', order: 100, cover: '', draft: false },
+    fields: [
+      text('title', 'Title', { required: true }),
+      select('school', 'Shown under which qualification', { options: 'schools', required: true }),
+      text('summary', 'One-line summary'),
       number('order', 'Order (lower comes first)'),
       image('cover', 'Cover picture'),
       hidden,
@@ -55,7 +67,7 @@ export const collections = {
   },
 };
 
-const BLOCKS = ['hero', 'projects', 'log', 'experience', 'skills', 'education', 'notes', 'quotes', 'text', 'contact'];
+const BLOCKS = ['hero', 'projects', 'experience', 'skills', 'education', 'notes', 'quotes', 'text', 'contact'];
 const only = (...types) => ({ when: (block) => types.includes(block.type) });
 
 // JSON files. `root` names the list when the whole file is a list.
@@ -71,16 +83,16 @@ export const documents = {
         bool('visible', 'Shown', { initial: true }),
         text('title', 'Heading'),
         text('nav', 'Menu label (empty = not in the menu)'),
-        text('intro', 'Intro line', only('experience', 'skills', 'education', 'projects', 'quotes', 'contact', 'notes', 'log', 'text')),
+        text('intro', 'Intro line', only('experience', 'skills', 'education', 'projects', 'quotes', 'contact', 'notes', 'text')),
         area('body', 'Text', only('hero', 'text')),
         text('badge', 'Small badge', only('hero')),
         list('highlights', 'Highlight tiles', { item: 'tile', ...only('hero'), fields: [text('value', 'Big text', { required: true }), text('label', 'Small text', { required: true }), color('color', 'Tile colour', { optional: true })] }),
         color('resumeColor', 'Résumé tile colour', { optional: true, ...only('hero') }),
         color('workColor', '“All work” tile colour', { optional: true, ...only('hero') }),
         color('featuredColor', 'Featured project tile colour', { optional: true, ...only('hero') }),
-        color('tileColor', 'Tile colour', { optional: true, ...only('contact', 'notes') }),
+        color('tileColor', 'Tile colour', { optional: true, ...only('contact', 'notes', 'education') }),
         select('category', 'Which projects', { options: ['', 'engineering', 'software'], ...only('projects') }),
-        number('limit', 'How many to show (0 = all)', only('projects', 'log')),
+        number('limit', 'How many to show (0 = all)', only('projects', 'notes')),
       ],
     })],
   },
@@ -111,7 +123,7 @@ export const documents = {
   'content/data/education.json': {
     label: 'education', color: '#a20025', root: 'items',
     fields: [list('items', 'Qualifications', { item: 'qualification', name: (x) => x.degree, fields: [
-      text('degree', 'Degree', { required: true }), text('field', 'Field', { required: true }), text('institution', 'Institution', { required: true }), text('year', 'Year', { required: true }), image('image', 'Picture'),
+      text('id', 'Short name (stories point to it, e.g. tkm)', { required: true }), text('degree', 'Degree', { required: true }), text('field', 'Field', { required: true }), text('institution', 'Institution', { required: true }), text('year', 'Year', { required: true }), image('image', 'Picture'),
     ] })],
   },
   'content/data/skills.json': {

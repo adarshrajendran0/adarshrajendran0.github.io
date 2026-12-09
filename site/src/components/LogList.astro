@@ -9,7 +9,7 @@ const { entries } = Astro.props;
     <li>
       <p class="when">{formatDate(e.data.date)}</p>
       <div>
-        <h3><a href={`/log/${e.id}/`}>{e.data.draft ? 'Draft · ' : ''}{e.data.title}</a></h3>
+        <h3><a href={`/projects/${e.data.project}/${e.id}/`}>{e.data.draft ? 'Draft · ' : ''}{e.data.title}</a></h3>
         {e.data.summary && <p class="muted">{e.data.summary}</p>}
       </div>
     </li>

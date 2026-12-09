@@ -4,12 +4,14 @@ import Tile from '../Tile.astro';
 import { getNotes, type Section as S } from '../../lib/data';
 interface Props { s: S }
 const { s } = Astro.props;
-const notes = await getNotes();
+const all = await getNotes();
+const notes = s.limit ? all.slice(0, s.limit) : all;
 ---
-{notes.length > 0 && (
+{all.length > 0 && (
   <Section s={s}>
     <div class="tiles">
-      {notes.map((n) => <Tile href={`/notes/${n.id}/`} title={n.data.title} label={n.data.category} back={n.data.summary} color={s.tileColor} size="wide" />)}
+      {notes.map((n) => <Tile href={`/notes/${n.id}/`} title={n.data.title} label={n.data.category} back={n.data.summary} color={s.tileColor} size="wide" cover={n.data.cover || undefined} />)}
     </div>
+    <p class="more"><a href="/notes/">Everything in the hub →</a></p>
   </Section>
 )}

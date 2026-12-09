@@ -31,7 +31,7 @@ const log = defineCollection({
     title: z.string(),
     summary: z.string().default(''),
     date: z.coerce.date(),
-    project: z.string().default(''), // file name of the project, without .md
+    project: z.string(), // file name of the project it belongs to, without .md
     draft: z.boolean().default(false),
   }),
 });
@@ -48,4 +48,16 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { projects, log, notes };
+const stories = defineCollection({
+  loader: md('stories'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().default(''),
+    school: z.string().default(''), // id of the qualification in data/education.json
+    order: z.number().default(100),
+    cover: z.string().default(''),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, log, notes, stories };

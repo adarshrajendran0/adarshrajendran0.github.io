@@ -4,7 +4,6 @@ import Panorama from '../components/Panorama.astro';
 import { site, sections } from '../lib/data';
 import Hero from '../components/sections/Hero.astro';
 import Projects from '../components/sections/Projects.astro';
-import Log from '../components/sections/Log.astro';
 import Experience from '../components/sections/Experience.astro';
 import Skills from '../components/sections/Skills.astro';
 import Education from '../components/sections/Education.astro';
@@ -14,7 +13,7 @@ import Text from '../components/sections/Text.astro';
 import Contact from '../components/sections/Contact.astro';
 
 // To add a new kind of block: write its component and list it here and in lib/data.ts.
-const blocks = { hero: Hero, projects: Projects, log: Log, experience: Experience, skills: Skills,
+const blocks = { hero: Hero, projects: Projects, experience: Experience, skills: Skills,
   education: Education, notes: Notes, quotes: Quotes, text: Text, contact: Contact };
 ---
 <Base profile panorama>

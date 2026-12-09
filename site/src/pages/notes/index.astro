@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+import { sections, getNotes } from '../../lib/data';
+const notes = await getNotes();
+const hub = sections.find((s) => s.type === 'notes');
+// one group per category, in the order they first appear
+const categories = [...new Set(notes.map((n) => n.data.category || 'More'))];
+---
+<Base title={hub?.title || 'Beyond the resume'} description={hub?.intro || undefined}>
+  <div class="wrap page">
+    <a class="back-link" href="/#notes" data-back aria-label="Back">←</a>
+    <h1 class="display">{(hub?.title || 'Beyond the resume').toLowerCase()}</h1>
+    {hub?.intro && <p class="lead">{hub.intro}</p>}
+    {notes.length === 0 && <p class="muted">Nothing here yet.</p>}
+    {categories.map((c) => (
+      <section class="group">
+        <h2>{c}</h2>
+        <div class="tiles">
+          {notes.filter((n) => (n.data.category || 'More') === c).map((n) => (
+            <Tile href={`/notes/${n.id}/`} title={n.data.title} label={c} back={n.data.summary} color={hub?.tileColor} size="wide" cover={n.data.cover || undefined} />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

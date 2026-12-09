@@ -28,7 +28,7 @@ export const site = z.object({
 }).parse(siteJson);
 
 const section = z.object({
-  type: z.enum(['hero', 'projects', 'log', 'experience', 'skills', 'education', 'notes', 'quotes', 'text', 'contact']),
+  type: z.enum(['hero', 'projects', 'experience', 'skills', 'education', 'notes', 'quotes', 'text', 'contact']),
   id: z.string(),
   visible: z.boolean().default(true),
   nav: z.string().default(''), // menu label; empty = not in the menu
@@ -43,7 +43,7 @@ const section = z.object({
   resumeColor: z.string().default(''),
   workColor: z.string().default(''),
   featuredColor: z.string().default(''),
-  tileColor: z.string().default(''), // contact and reading-note tiles
+  tileColor: z.string().default(''), // contact and personal hub tiles
 });
 export type Section = z.infer<typeof section>;
 
@@ -54,7 +54,7 @@ export const experience = z.array(z.object({
 })).parse(experienceJson);
 
 export const education = z.array(z.object({
-  degree: z.string(), field: z.string(), institution: z.string(), year: z.string(), image: z.string().default(''),
+  id: z.string().default(''), degree: z.string(), field: z.string(), institution: z.string(), year: z.string(), image: z.string().default(''),
 })).parse(educationJson);
 
 export const skills = z.array(z.object({ category: z.string(), items: z.array(z.string()) })).parse(skillsJson);
@@ -69,8 +69,15 @@ const published = ({ data }: { data: { draft: boolean } }) => showDrafts || !dat
 
 export const getProjects = async () =>
   (await getCollection('projects', published)).sort((a, b) => a.data.order - b.data.order);
-export const getLog = async () =>
-  (await getCollection('log', published)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// A design log entry belongs to a project and is left out while that project is hidden.
+export const getLog = async () => {
+  const projects = new Set((await getProjects()).map((p) => p.id));
+  return (await getCollection('log', published))
+    .filter((e) => projects.has(e.data.project))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+};
+export const getStories = async () =>
+  (await getCollection('stories', published)).sort((a, b) => a.data.order - b.data.order);
 export const getNotes = async () =>
   (await getCollection('notes', published)).sort((a, b) => a.data.order - b.data.order);
 

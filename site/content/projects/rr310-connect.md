@@ -1,23 +1,44 @@
 ---
 title: "RR310 Connect"
-summary: "Reverse-Engineered BLE Motorcycle Telemetry & HUD Navigation"
+summary: "Android companion app for the TVS Apache RR 310, now in public beta"
 category: "software"
 discipline: "software"
 tile: "wide"
 order: 90
 featured: true
 draft: false
-status: "Prototype"
+status: "Public beta"
 role: ""
 highlight: ""
-cover: ""
-tags: ["Embedded Systems", "BLE / GATT", "Reverse Engineering", "Android", "Kotlin", "Jetpack Compose", "IoT / Telemetry"]
-links: [{"label": "View on GitHub", "url": "https://github.com/adarshrajendran0/RR310-Connect"}]
+cover: "/uploads/rr310-01_home.jpg"
+tags: ["Embedded Systems", "BLE / GATT", "Reverse Engineering", "Android", "Kotlin", "Jetpack Compose", "IoT / Telemetry", "ESP32"]
+links:
+  - label: "Download the beta"
+    url: "https://github.com/adarshrajendran0/RR310-Connect-releases/releases/latest"
+  - label: "Install guide and screenshots"
+    url: "https://github.com/adarshrajendran0/RR310-Connect-releases"
 ---
-
 **Overview**
 
-A native Android system built as a lightweight, performant alternative to the proprietary TVS SmartXonnect app for the **TVS Apache RR 310 / BMW G310 platform (U400 TFT Cluster)**. Developed through **black-box reverse engineering of the motorcycle's proprietary Bluetooth Low Energy (BLE) and SPP protocol** to deliver instant HUD navigation, live high-frequency engine telemetry, and handlebar hardware integration without OEM bloat.
+An **unofficial** Android companion app for the **TVS Apache RR 310 (2022–23)**, built as a lightweight alternative to the proprietary TVS SmartXonnect app. It began as **black-box reverse engineering of the motorcycle's Bluetooth Low Energy (BLE) and SPP protocol** and is now a public beta with more than thirty releases. Not affiliated with TVS Motor Company.
+
+Pair the bike once. From then on, **switching the ignition on connects the app by itself**, with the phone in your pocket. It reconnects after a drop and keeps listening after the phone restarts or the app updates.
+
+**What it does today**
+
+- **Google Maps turn-by-turn on the cluster:** start navigation as usual and the arrows and distances appear on the dash.
+- **Every ride recorded automatically:** a map coloured by speed, charts for speed, revs, throttle and temperature, fuel used and km/l, and a **ride score** that explains which factors earned it.
+- **Bike health learned from your own rides:** it learns what is normal for your bike (cruising temperature, warm-up time, charging, braking) and flags when something drifts.
+- **Maintenance and fuel:** service and chain/tyre reminders, and a fuel log with refuels found automatically.
+- **Several bikes, documents on the bike's screen** (licence, RC, insurance), **bike warnings** and **call alerts** you can answer from the handlebar.
+- **Seven dash styles**, light and dark themes, in-app updates, and backup and restore.
+- **Handlebar camera control** for a DJI Osmo Action, including an **ESP32 camera bridge** that wakes the camera and starts recording even when it has gone to sleep.
+
+![A recorded ride and its score](/uploads/rr310-07_ride.jpg)
+
+![Ride score: the ring built from its factors](/uploads/rr310-08_score.jpg)
+
+It runs on Android 7 and newer. The install guide, which uses Obtainium because Play Protect blocks sideloaded APKs that read notifications, is in the releases repository linked above. Beta software: set it up while parked.
 
 **Reverse-Engineered Protocol & Packet Architecture**
 

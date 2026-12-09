@@ -1,5 +1,6 @@
 [
   {
+    "id": "tkm",
     "degree": "Bachelor of Technology",
     "field": "Mechanical Engineering",
     "institution": "TKM College of Engineering, Kollam",
@@ -7,6 +8,7 @@
     "image": "/uploads/education-2024.jpg"
   },
   {
+    "id": "carmel",
     "degree": "Diploma",
     "field": "Mechanical Engineering",
     "institution": "Carmel Polytechnic College, Punnapra",

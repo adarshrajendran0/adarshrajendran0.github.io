@@ -83,7 +83,12 @@ test('text with accents and symbols is kept; titles make safe file names', () =>
   const text = 'résumé – ρV² "quoted"';
   assert.equal(fromBase64(toBase64(text)), text);
   assert.equal(slug('  Wing: Lift & Drag (v2)! '), 'wing-lift-drag-v2');
-  assert.deepEqual(problems(collections.log.fields, { title: '', date: 'soon' }), ['Title is empty', 'Date must be a date']);
+  assert.deepEqual(problems(collections.log.fields, { title: '', date: 'soon' }), ['Title is empty', 'Date must be a date', 'Belongs to project is empty']);
+});
+
+test('a story must say which qualification it sits under', () => {
+  assert.deepEqual(problems(collections.stories.fields, { title: 'x' }), ['Shown under which qualification is empty']);
+  assert.deepEqual(problems(collections.stories.fields, { title: 'x', school: 'tkm' }), []);
 });
 
 test('tile colours: offered ones are readable, mistyped ones are refused', async () => {

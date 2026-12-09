@@ -1,0 +1,26 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getLog, getProjects, formatDate } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return (await getLog()).map((e) => ({
+    params: { id: e.data.project, entry: e.id },
+    props: { e, project: projects.find((p) => p.id === e.data.project) },
+  }));
+}
+const { e, project } = Astro.props;
+const { Content } = await render(e);
+const back = `/projects/${project.id}/`;
+---
+<Base title={`${e.data.title} · ${project.data.title}`} description={e.data.summary || undefined}>
+  <article class="wrap article">
+    <a class="back-link" href={back} data-back aria-label="Back">←</a>
+    <p class="kicker">{e.data.draft ? 'Draft · ' : ''}Design log · {project.data.title} · {formatDate(e.data.date)}</p>
+    <h1 class="display">{e.data.title}</h1>
+    <div class="prose"><Content /></div>
+    <p class="more"><a href={back} data-back>← back to the project</a></p>
+  </article>
+</Base>
