@@ -10,7 +10,7 @@ draft: false
 status: "Public beta"
 role: ""
 highlight: ""
-cover: "/uploads/rr310-01_home.jpg"
+cover: "/uploads/1000228244.png"
 tags: ["Embedded Systems", "BLE / GATT", "Reverse Engineering", "Android", "Kotlin", "Jetpack Compose", "IoT / Telemetry", "ESP32"]
 links:
   - label: "Download the beta"
