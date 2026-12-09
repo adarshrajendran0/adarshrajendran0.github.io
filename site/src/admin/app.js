@@ -315,6 +315,13 @@ function field(f, data, changed, options, redraw) {
   if (f.type === 'bool') {
     return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: value ?? f.initial ?? false, onchange: (e) => set(e.target.checked) }), h('span', {}, f.label));
   }
+  if (f.type === 'multi') {
+    const chosen = new Set(value || []);
+    return h('fieldset', { class: 'multi' }, h('legend', {}, f.label),
+      options[f.options].filter(([v]) => v && v !== data.discipline).map(([v, label]) => h('label', { class: 'check' },
+        h('input', { type: 'checkbox', checked: chosen.has(v), onchange: (e) => { e.target.checked ? chosen.add(v) : chosen.delete(v); data[f.key] = [...chosen]; changed(); } }),
+        h('span', {}, label))));
+  }
   if (f.type === 'textarea') return wrap(h('textarea', { rows: 4, value: value ?? '', oninput: (e) => set(e.target.value) }));
   if (f.type === 'lines') {
     return wrap(h('textarea', { rows: Math.max(3, (value?.length || 0) + 1), value: (value || []).join('\n'), oninput: (e) => set(e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)) }));

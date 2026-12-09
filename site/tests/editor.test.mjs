@@ -98,3 +98,9 @@ test('tile colours: offered ones are readable, mistyped ones are refused', async
   const block = { type: 'hero', id: 'top', resumeColor: 'blue' };
   assert.match(problems(home.fields, { sections: [block] }).join(), /must look like/);
 });
+
+test('a project can be listed under more than one discipline', () => {
+  const field = collections.projects.fields.find((f) => f.key === 'also');
+  assert.equal(field.type, 'multi');
+  assert.deepEqual(collections.projects.blank.also, []);
+});

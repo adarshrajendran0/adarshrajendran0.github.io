@@ -82,6 +82,9 @@ export const getNotes = async () =>
   (await getCollection('notes', published)).sort((a, b) => a.data.order - b.data.order);
 
 export const discipline = (id: string) => site.disciplines.find((d) => d.id === id);
+// the main discipline first, then the others it is listed under
+export const disciplinesOf = (p: { discipline: string; also: string[] }) =>
+  [p.discipline, ...p.also].map(discipline).filter((d, i, all) => d && all.indexOf(d) === i) as NonNullable<ReturnType<typeof discipline>>[];
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

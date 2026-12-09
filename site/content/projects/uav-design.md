@@ -3,6 +3,7 @@ title: "Fixed-wing UAV: design from first principles"
 summary: "Lift and control surfaces sized by hand, then checked by simulation"
 category: "engineering"
 discipline: "aero"
+also: ["structures"]
 tile: "wide"
 order: 2
 featured: true

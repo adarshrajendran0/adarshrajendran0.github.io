@@ -8,7 +8,7 @@ const projects = await getProjects();
 const groups = [
   { id: 'all', label: 'all', color: '', items: projects },
   ...site.disciplines
-    .map((d) => ({ ...d, items: projects.filter((p) => p.data.discipline === d.id) }))
+    .map((d) => ({ ...d, items: projects.filter((p) => p.data.discipline === d.id || p.data.also.includes(d.id)) }))
     .filter((g) => g.items.length),
 ];
 ---

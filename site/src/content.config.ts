@@ -11,7 +11,8 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string().default(''),
     category: z.string().default('engineering'),
-    discipline: z.string().default(''), // id from site.json; sets the tile colour
+    discipline: z.string().default(''), // main discipline, id from site.json; sets the tile colour
+    also: z.array(z.string()).default([]), // other disciplines it is listed under
     tile: z.enum(['small', 'wide', 'large']).default('small'),
     order: z.number().default(100),
     featured: z.boolean().default(false),

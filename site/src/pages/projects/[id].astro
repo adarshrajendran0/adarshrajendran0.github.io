@@ -3,7 +3,7 @@ import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LogList from '../../components/LogList.astro';
-import { getProjects, getLog, discipline } from '../../lib/data';
+import { getProjects, getLog, discipline, disciplinesOf } from '../../lib/data';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -16,7 +16,7 @@ const entries = (await getLog()).filter((e) => e.data.project === p.id).reverse(
 <Base title={p.data.title} description={p.data.summary || undefined} image={p.data.cover || undefined}>
   <article class="wrap article" style={d && `--accent-band:${d.color}`}>
     <a class="back-link" href="/projects/" data-back aria-label="Back">←</a>
-    <p class="kicker">{p.data.draft ? 'Draft · ' : ''}{[d?.label, p.data.highlight, p.data.status].filter(Boolean).join(' · ')}</p>
+    <p class="kicker">{p.data.draft ? 'Draft · ' : ''}{[...disciplinesOf(p.data).map((x) => x.label), p.data.highlight, p.data.status].filter(Boolean).join(' · ')}</p>
     <h1 class="display">{p.data.title}</h1>
     {p.data.summary && <p class="lead">{p.data.summary}</p>}
     {p.data.role && <p><strong>My role:</strong> {p.data.role}</p>}

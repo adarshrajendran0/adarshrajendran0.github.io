@@ -1,11 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Tile from './Tile.astro';
-import { discipline } from '../lib/data';
+import { discipline, disciplinesOf } from '../lib/data';
 interface Props { p: CollectionEntry<'projects'> }
 const { p } = Astro.props;
 const d = discipline(p.data.discipline);
-const label = [p.data.draft && 'Draft', d?.label].filter(Boolean).join(' · ');
+const label = [p.data.draft && 'Draft', ...disciplinesOf(p.data).map((x) => x.label)].filter(Boolean).join(' · ');
 ---
 <Tile href={`/projects/${p.id}/`} title={p.data.title} label={label} color={d?.color} cover={p.data.cover}
   size={p.data.tile} back={p.data.tile !== 'small' ? p.data.summary : undefined} />

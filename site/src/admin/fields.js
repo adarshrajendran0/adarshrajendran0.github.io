@@ -4,7 +4,7 @@
 const text = (key, label, extra = {}) => ({ key, label, type: 'text', ...extra });
 const of = (type) => (key, label, extra = {}) => ({ key, label, type, ...extra });
 const area = of('textarea'), number = of('number'), bool = of('bool'), select = of('select'), color = of('color'),
-  date = of('date'), lines = of('lines'), image = of('image'), file = of('file'), list = of('list');
+  date = of('date'), multi = of('multi'), lines = of('lines'), image = of('image'), file = of('file'), list = of('list');
 
 const links = list('links', 'Links', { item: 'link', fields: [text('label', 'Label', { required: true }), text('url', 'Address', { required: true })] });
 const hidden = bool('draft', 'Hide from the site');
@@ -12,11 +12,12 @@ const hidden = bool('draft', 'Hide from the site');
 export const collections = {
   projects: {
     label: 'projects', one: 'project', color: '#0050ef',
-    blank: { title: '', summary: '', category: 'engineering', discipline: '', tile: 'small', order: 100, featured: false, draft: false, tags: [], links: [] },
+    blank: { title: '', summary: '', category: 'engineering', discipline: '', also: [], tile: 'small', order: 100, featured: false, draft: false, tags: [], links: [] },
     fields: [
       text('title', 'Title', { required: true }),
       text('summary', 'One-line summary'),
-      select('discipline', 'Discipline (sets the colour)', { options: 'disciplines' }),
+      select('discipline', 'Main discipline (sets the colour)', { options: 'disciplines' }),
+      multi('also', 'Also listed under', { options: 'disciplines' }),
       select('category', 'Category', { options: ['engineering', 'software'] }),
       select('tile', 'Tile size', { options: ['small', 'wide', 'large'] }),
       number('order', 'Order (lower comes first)'),

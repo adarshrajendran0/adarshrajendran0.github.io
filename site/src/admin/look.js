@@ -32,9 +32,11 @@ export function tile({ title, label, color, size = 'small', big, back, cover, hr
 const arrow = (label) => label && `${label} →`; // linked tiles carry an arrow on the site
 
 export function projectTile(p, site, extra = {}) {
-  const discipline = site.disciplines?.find((d) => d.id === p.discipline);
+  const find = (id) => site.disciplines?.find((d) => d.id === id);
+  const discipline = find(p.discipline);
+  const names = [p.discipline, ...(p.also || [])].map(find).filter(Boolean).map((d) => d.label);
   return tile({
-    title: p.title, label: arrow([p.draft && 'Draft', discipline?.label].filter(Boolean).join(' · ')),
+    title: p.title, label: arrow([p.draft && 'Draft', ...new Set(names)].filter(Boolean).join(' · ')),
     color: discipline?.color, size: p.tile || 'small', cover: p.cover, back: p.summary, ...extra,
   });
 }

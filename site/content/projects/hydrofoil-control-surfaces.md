@@ -3,6 +3,7 @@ title: "Hydrofoil boat: control surface design"
 summary: "Sizing and stability work for six-degree-of-freedom control"
 category: "engineering"
 discipline: "controls"
+also: ["aero", "structures"]
 tile: "wide"
 order: 1
 featured: true
