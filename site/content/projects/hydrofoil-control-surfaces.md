@@ -37,5 +37,3 @@ I led the calculations and mechanical design, did most of the hand calculations 
 - Structural checks
 
 ## Decisions and why
-
-*To write: two or three choices you made and what you traded off. No numbers, geometry or company data.*
