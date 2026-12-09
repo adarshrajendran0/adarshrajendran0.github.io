@@ -6,12 +6,15 @@ discipline: "structures"
 tile: "small"
 order: 50
 featured: false
-draft: true
+draft: false
 status: "Completed"
 role: ""
 highlight: "Industry Project"
 cover: ""
-tags: ["FEA", "Failure Analysis", "Mining"]
+tags:
+  - "FEA"
+  - "Failure Analysis"
+  - "Mining"
 links: []
 ---
 

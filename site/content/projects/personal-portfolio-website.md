@@ -6,13 +6,18 @@ discipline: "software"
 tile: "small"
 order: 140
 featured: false
-draft: true
+draft: false
 status: "Active"
 role: ""
 highlight: ""
 cover: ""
-tags: ["Web development", "AI Tools", "Content Management"]
-links: [{"label": "View on GitHub", "url": "https://github.com/adarshrajendran0/adarshrajendran0.github.io"}]
+tags:
+  - "Web development"
+  - "AI Tools"
+  - "Content Management"
+links:
+  - label: "View on GitHub"
+    url: "https://github.com/adarshrajendran0/adarshrajendran0.github.io"
 ---
 
 **Overview**
